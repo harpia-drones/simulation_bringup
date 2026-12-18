@@ -1,13 +1,13 @@
 # Down camera
 - ros_topic_name: "camera_down"
-  gz_topic_name: "camera_down"
+  gz_topic_name: "color_cam_downward"
   ros_type_name: "sensor_msgs/msg/Image"
   gz_type_name: "gz.msgs.Image"
-  lazy: true
+  lazy: false
   direction: "GZ_TO_ROS"
 
 - ros_topic_name: "camera_down/camera_info"
-  gz_topic_name: "camera_down/camera_info"
+  gz_topic_name: "camera_info"
   ros_type_name: "sensor_msgs/msg/CameraInfo"
   gz_type_name: "gz.msgs.CameraInfo"
   direction: "GZ_TO_ROS"
@@ -17,7 +17,7 @@
   gz_topic_name: "camera_foward"
   ros_type_name: "sensor_msgs/msg/Image"
   gz_type_name: "gz.msgs.Image"
-  lazy: true
+  lazy: false
   direction: "GZ_TO_ROS"
 
 - ros_topic_name: "camera_foward/camera_info"
@@ -28,14 +28,14 @@
 
 # Compatibility: existing consumers receive only the down camera.
 - ros_topic_name: "camera/image_raw"
-  gz_topic_name: "camera_down"
+  gz_topic_name: "color_cam_downward"
   ros_type_name: "sensor_msgs/msg/Image"
   gz_type_name: "gz.msgs.Image"
-  lazy: true
+  lazy: false
   direction: "GZ_TO_ROS"
 
 - ros_topic_name: "camera_info"
-  gz_topic_name: "camera_down/camera_info"
+  gz_topic_name: "camera_info"
   ros_type_name: "sensor_msgs/msg/CameraInfo"
   gz_type_name: "gz.msgs.CameraInfo"
   direction: "GZ_TO_ROS"
@@ -45,5 +45,5 @@
   gz_topic_name: "lidar"
   ros_type_name: "sensor_msgs/msg/LaserScan"
   gz_type_name: "gz.msgs.LaserScan"
-  lazy: true
+  lazy: false
   direction: "GZ_TO_ROS"
