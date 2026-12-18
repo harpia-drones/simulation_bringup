@@ -23,7 +23,12 @@ if [[ "$model_ready" != true ]]; then
 fi
 
 # Use the same resource paths as the simulator server.
-source "$PX4_ROOT/build/px4_sitl_default/rootfs/gz_env.sh" || exit 1
+if [[ -f "$PX4_ROOT/build/px4_sitl_default/rootfs/gz_env.sh" ]]; then
+    source "$PX4_ROOT/build/px4_sitl_default/rootfs/gz_env.sh"
+else
+    export GZ_SIM_RESOURCE_PATH="$GZ_SIM_RESOURCE_PATH:$PX4_ROOT/Tools/simulation/gz/models:$PX4_ROOT/Tools/simulation/gz/worlds"
+    export GZ_SIM_SYSTEM_PLUGIN_PATH="$GZ_SIM_SYSTEM_PLUGIN_PATH:$PX4_ROOT/build/px4_sitl_default/src/modules/simulation/gz_plugins"
+fi
 gz sim -g &
 gui_pid=$!
 trap 'kill -INT "$gui_pid" 2>/dev/null || true' EXIT
